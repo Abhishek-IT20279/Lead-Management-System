@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlalchemy[asyncio]
+psycopg2-binary
+asyncpg
+pydantic-settings
+alembic
+pytest
+pytest-asyncio
+httpx
+python-multipart
+structlog
+python-dotenv
