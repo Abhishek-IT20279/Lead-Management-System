@@ -48,7 +48,10 @@ class Lead(Base):
     phone_number: Mapped[str] = mapped_column(String(20), index=True)
     state_id: Mapped[int] = mapped_column(ForeignKey("states.id"), index=True)
     assigned_to_lo_id: Mapped[Optional[int]] = mapped_column(ForeignKey("loan_officers.id"), nullable=True, index=True)
-    status: Mapped[LeadStatus] = mapped_column(Enum(LeadStatus), default=LeadStatus.PENDING)
+    status: Mapped[LeadStatus] = mapped_column(
+        Enum(LeadStatus, values_callable=lambda obj: [e.value for e in obj]), 
+        default=LeadStatus.PENDING
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), 
         server_default=text("TIMEZONE('utc', CURRENT_TIMESTAMP)"),
