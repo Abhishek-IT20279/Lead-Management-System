@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field, ConfigDict
 from typing import Optional, List
 from datetime import datetime
+from app.models.models import LeadStatus
 
 class StateBase(BaseModel):
     code: str = Field(..., min_length=2, max_length=2)
@@ -48,5 +49,5 @@ class LeadRead(LeadBase):
     model_config = ConfigDict(from_attributes=True)
     id: int
     assigned_to_lo_id: Optional[int]
-    status: str
+    status: LeadStatus
     created_at: datetime

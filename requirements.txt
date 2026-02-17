@@ -10,4 +10,5 @@ pytest-asyncio
 httpx
 python-multipart
 structlog
+aiosqlite
 python-dotenv
