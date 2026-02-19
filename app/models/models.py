@@ -35,6 +35,7 @@ class LoanOfficer(Base):
     last_assigned_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, index=True)
     manual_weight: Mapped[float] = mapped_column(Float, default=1.0)
+    is_default_fallback: Mapped[bool] = mapped_column(Boolean, default=False)
 
     # Relationships
     licensed_states: Mapped[List[State]] = relationship(secondary=lo_licenses)

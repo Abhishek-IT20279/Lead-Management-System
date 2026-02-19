@@ -21,6 +21,7 @@ class LoanOfficerBase(BaseModel):
     daily_limit: int = Field(default=10, ge=0)
     is_active: bool = True
     manual_weight: float = Field(default=1.0, gt=0)
+    is_default_fallback: bool = False
 
 class LoanOfficerCreate(LoanOfficerBase):
     pass
@@ -30,6 +31,7 @@ class LoanOfficerUpdate(BaseModel):
     daily_limit: Optional[int] = Field(None, ge=0)
     is_active: Optional[bool] = None
     manual_weight: Optional[float] = Field(None, gt=0)
+    is_default_fallback: Optional[bool] = None
 
 class LoanOfficerRead(LoanOfficerBase):
     model_config = ConfigDict(from_attributes=True)

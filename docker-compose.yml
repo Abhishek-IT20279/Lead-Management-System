@@ -27,3 +27,21 @@ services:
 
 volumes:
   postgres_data:
+
+
+# changes:
+#  - for any particular state if all the assigned LOs are inactive then also assign 
+#     the leads to those inactive LOs follow round robin still
+#  - for those state, if no LOs are assigned then assign all thoses state leads 
+#     to one default LOs who is just there as fallback (this LO will not be assigned 
+#     any leads through assignment logic)
+#  - refactor in round robin logic to make it more efficient, suppose LO A has 1 
+#     lead assigned and LO B has 5 lead assigned, and if leads start coming which is 
+#     going to assigned to this two LOs then first start assigning to A till both A and B 
+#     comes to equal number and then use round robin to assign leads to LOs
+#  - refactor weightage logic to make it more efficient, instead of having algorithm 
+#     "Roulette Wheel Selection" (or Fitness Proportionate Selection) purely, 
+#     i want it to be like follwing the max weightage LOs first. suppose LO A has 
+#     weightage 2 and LO B has weightage 1, then first assign 2 leads to LO A and then 
+#     assign 1 lead to LO B and then again assign 2 leads to LO A and then assign 1 lead 
+#     to LO B and so on

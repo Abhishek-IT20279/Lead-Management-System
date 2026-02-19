@@ -2,22 +2,18 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.venv/
 venv/
+ENV/
+env/
 .env
+
+# Project Specific
+bulk_ingest.py
+*_schema.csv
 .pytest_cache/
 .coverage
 htmlcov/
-
-# Databases
-*.db
-*.sqlite3
-
-# Docker
-.docker_tmp/
-
-# IDEs
-.vscode/
-.idea/
 
 # OS
 .DS_Store
